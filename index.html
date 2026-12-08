@@ -126,9 +126,14 @@ body.opened #mu{display:flex}
 @keyframes swing{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
 .drop{transform:translateY(-110%);transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
 body.opened .drop{transform:none}
-.hc{position:relative;z-index:2;width:min(94vw,540px);padding:clamp(118px,20vw,140px) clamp(26px,6vw,54px) 84px;isolation:isolate}
-.hc>svg.arch{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 30px 50px var(--shadow))}
-.hc .bimg{width:min(70%,260px);display:block;margin:0 auto 18px}
+.hc{position:relative;z-index:2;width:min(94vw,540px);padding:calc(min(94vw,540px)*.27) clamp(34px,8vw,58px) 84px;isolation:isolate}
+.archbg{position:absolute;inset:0;z-index:-1;display:grid;grid-template-rows:auto 1fr;filter:drop-shadow(0 30px 50px var(--shadow))}
+.archbg svg{display:block;width:100%;aspect-ratio:2/1;height:auto;overflow:visible}
+.abody{position:relative;margin:-1px -1.5px 0;background:var(--paper) radial-gradient(ellipse at 50% 20%,light-dark(#fffdf8,#2a2117),transparent 70%);border:3px solid #c29a4a;border-top:0;border-radius:0 0 2px 2px}
+.abody::before,.abody::after{content:"";position:absolute;top:0;border:1px solid #c9a24f;border-top:0;pointer-events:none}
+.abody::before{top:0;bottom:11px;left:calc(2.333% - 2px);right:calc(2.333% - 2px)}
+.abody::after{top:0;bottom:22px;left:calc(4.667% - 2px);right:calc(4.667% - 2px);border-style:dotted;opacity:.8}
+.hc .bimg{width:min(72%,250px);display:block;margin:0 auto calc(min(94vw,540px)*.13)}
 .hc .lot{position:absolute;left:50%;bottom:-30px;width:110px;transform:translateX(-50%)}
 .inv{color:var(--soft);font-size:clamp(17px,3.6vw,20px);font-style:italic;margin:0}
 .occ{font-size:clamp(20px,4.4vw,26px);color:var(--ink);margin:6px 0 4px}
@@ -147,12 +152,14 @@ body.opened .drop{transform:none}
   <div class="lan l short drop"><img src="lantern.png" alt=""></div>
   <div class="lan r short drop"><img src="lantern.png" alt=""></div>
   <div class="hc">
-    <svg class="arch" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true">
-      <defs><radialGradient id="ag" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f6eedd"/></radialGradient></defs>
-      <path d="M0 900V300C0 190 120 150 210 110C262 87 292 50 300 0C308 50 338 87 390 110C480 150 600 190 600 300V900Z" fill="url(#ag)" stroke="url(#gg)" stroke-width="4" vector-effect="non-scaling-stroke"/>
-      <path d="M16 884V306C16 204 128 168 216 128C266 106 292 74 300 34C308 74 334 106 384 128C472 168 584 204 584 306V884Z" fill="none" stroke="url(#gg)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-      <path d="M30 870V312C30 218 136 186 222 146C270 124 294 96 300 66C306 96 330 124 378 146C464 186 570 218 570 312V870Z" fill="none" stroke="url(#gg)" stroke-width=".8" stroke-dasharray="1 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    </svg>
+    <div class="archbg" aria-hidden="true">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="none">
+        <path d="M0 302V300C0 190 120 150 210 110C262 87 292 50 300 0C308 50 338 87 390 110C480 150 600 190 600 300V302Z" style="fill:var(--paper)" stroke="url(#gg)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        <path d="M14 302V300C14 200 126 164 216 124C266 102 292 70 300 30C308 70 334 102 384 124C474 164 586 200 586 300V302" fill="none" stroke="url(#gg)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M28 302V300C28 212 134 178 222 140C270 119 294 92 300 62C306 92 330 119 378 140C466 178 572 212 572 300V302" fill="none" stroke="url(#gg)" stroke-width=".8" stroke-dasharray="1 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="abody"></div>
+    </div>
     <img class="bimg reveal" src="bismillah.png" alt="Bismillah ir-Rahman ir-Raheem">
     <p class="inv reveal">With the blessings of Allah, you are cordially invited to the wedding of</p>
     <p class="occ ur reveal">بسلسلۂ شادی خانہ آبادی</p>
