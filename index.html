@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Azeem &amp; Ghazal</title>
-<meta name="claude:search" content="An online wedding invitation website in ivory and gold. Visitors tap a gold wax seal to open carved arch doors, then scroll through the invitation card, a countdown, three event cards for Mehndi, Barat and Walima, the venue map link and an RSVP that is sent over WhatsApp. It resembles a Pakistani shaadi e-invite with Urdu calligraphy, hanging lanterns and an embossed paper texture.">
+<meta name="claude:search" content="An online wedding invitation website in ivory and gold with soft instrumental music. Visitors tap a gold wax seal to open carved arch doors, then scroll through the invitation card, a countdown, the Walima event card, the venue map link and an RSVP form that is submitted over WhatsApp. It resembles a Pakistani shaadi e-invite with Urdu calligraphy, hanging lanterns and an embossed paper texture.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +101,17 @@ h2{font:400 clamp(40px,8vw,60px)/1.05 "Pinyon Script",cursive;margin:0 0 6px;col
  </defs>
 </svg>
 
+<style>
+#mu{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);box-shadow:0 10px 26px -10px var(--shadow);display:none;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+body.opened #mu{display:flex}
+#mu i{width:3px;height:16px;background:var(--gold);border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+#mu i:nth-child(2){animation-delay:-.4s}#mu i:nth-child(3){animation-delay:-.7s}#mu i:nth-child(4){animation-delay:-.2s}
+#mu.off i{animation:none;transform:scaleY(.25)}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+#mu:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+<audio id="aud" src="music.mp3" loop preload="auto"></audio>
+<button id="mu" class="off" aria-label="Play or pause music"><i></i><i></i><i></i><i></i></button>
 <canvas id="dust" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
 
 <!-- ============ HERO ============ -->
@@ -149,7 +160,8 @@ body.opened .drop{transform:none}
     <p class="with ur reveal">ہمراہ</p>
     <p class="nm ur goldtxt reveal" style="margin-top:-6px">غزل اطہر</p>
     <p class="en script reveal">Azeem Khaliq<br><span style="font-size:.9em;color:var(--gold)">&amp;</span> Ghazal Athar</p>
-    <div class="dates reveal">26 <i></i> 27 <i></i> 28 December 2026</div>
+    <p class="occ ur reveal" style="margin-top:14px">دعوتِ ولیمہ</p>
+    <div class="dates reveal">Monday <i></i> 28 December 2026</div>
     <p class="inv reveal" style="margin-top:6px">Marot, Punjab</p>
     <img class="lot" src="lotus.png" alt="">
   </div>
@@ -181,14 +193,14 @@ body.opened .drop{transform:none}
 <section class="band" id="countdown">
   <svg class="lights reveal" id="lights" viewBox="0 0 560 90" aria-hidden="true"></svg>
   <h2 class="reveal">Counting the days</h2>
-  <p class="sub reveal">until the Mehndi on Saturday, 26 December 2026</p>
+  <p class="sub reveal">until the Walima on Monday, 28 December 2026</p>
   <div class="cd reveal" id="cd"><div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div><div><b id="m">00</b><span>Minutes</span></div><div><b id="s">00</b><span>Seconds</span></div></div>
   <p class="cdnote" id="cdnote"></p>
 </section>
 
 <!-- ============ EVENTS ============ -->
 <style>
-.evs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,30px);max-width:1040px;margin:0 auto}
+.evs{display:grid;grid-template-columns:minmax(0,1fr);max-width:400px;margin:0 auto}
 @media(max-width:820px){.evs{grid-template-columns:minmax(0,1fr);max-width:380px}}
 .ev{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:999px 999px 14px 14px;padding:46px 22px 26px;box-shadow:0 26px 50px -34px var(--shadow)}
 .ev::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:999px 999px 10px 10px;pointer-events:none;opacity:.7}
@@ -205,8 +217,8 @@ body.opened .drop{transform:none}
 .btn.solid:hover{filter:brightness(1.08)}
 </style>
 <section class="band" id="events">
-  <h2 class="reveal">The celebrations</h2>
-  <p class="sub reveal">Three days, one beautiful beginning</p>
+  <h2 class="reveal">The Walima</h2>
+  <p class="sub reveal">Join us as we celebrate the start of forever</p>
   <div class="evs" id="evs"></div>
 </section>
 
@@ -272,10 +284,9 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:16px;
   <form class="rsvp reveal" id="form" autocomplete="on">
     <label>Your name<input id="nm" name="name" required placeholder="Full name"></label>
     <fieldset><legend>Will you join us?</legend><div class="seg"><label><input type="radio" name="att" value="Joyfully accepts" checked> Joyfully accept</label><label><input type="radio" name="att" value="Regretfully declines"> Regretfully decline</label></div></fieldset>
-    <fieldset id="which"><legend>Which celebrations?</legend><div class="seg"><label><input type="checkbox" value="Mehndi" checked> Mehndi</label><label><input type="checkbox" value="Barat" checked> Barat</label><label><input type="checkbox" value="Walima" checked> Walima</label></div></fieldset>
     <label>Number of guests<input id="gn" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
     <label>A message for the couple<textarea id="msg" rows="3" placeholder="Duas and wishes…"></textarea></label>
-    <div class="acts"><a class="btn solid" id="wa" href="#" target="_blank" rel="noopener">Send reply on WhatsApp</a><button class="btn" type="button" id="cp">Copy reply</button></div>
+    <div class="acts"><a class="btn solid" id="wa" href="#" target="_blank" rel="noopener" style="min-width:200px">Submit</a></div>
     <p class="ok" id="ok" aria-live="polite"></p>
   </form>
 </section>
@@ -307,8 +318,6 @@ const ART={
  walima:'<g fill="none" stroke="url(#gg)" stroke-width="1.6"><path d="M26 64c0-22 15-36 34-36s34 14 34 36z"/><path d="M60 28v-5"/><circle cx="60" cy="20" r="3"/><path d="M16 64h88M22 70h76"/><path d="M42 50c4-8 10-12 16-13" opacity=".7"/><path d="M48 16c-4-4 4-6 0-10M72 16c-4-4 4-6 0-10"/><path d="M36 82h48"/></g>'
 };
 const EV=[
- {k:'mehndi',ur:'رسمِ حنا',en:'Mehndi',ud:'ہفتہ، ۲۶ دسمبر ۲۰۲۶ء',day:'Saturday',dt:'26 December 2026',d:'20261226',time:''},
- {k:'barat',ur:'بارات',en:'Barat',ud:'اتوار، ۲۷ دسمبر ۲۰۲۶ء',day:'Sunday',dt:'27 December 2026',d:'20261227',time:''},
  {k:'walima',ur:'دعوتِ ولیمہ',en:'Walima',ud:'پیر، ۲۸ دسمبر ۲۰۲۶ء',day:'Monday',dt:'28 December 2026',d:'20261228',time:''}
 ];
 const nx=d=>{const t=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)+1));return t.toISOString().slice(0,10).replace(/-/g,'')};
@@ -320,8 +329,8 @@ let L='';
 [[8,36,280,28],[280,28,552,36]].forEach(([x1,y1,x2,y2],r)=>{const cx=(x1+x2)/2,cy=y1+44;L+=`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="var(--line)" stroke-width="1.2"/>`;for(let i=1;i<10;i++){const t=i/10,x=(1-t)**2*x1+2*(1-t)*t*cx+t*t*x2,y=(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2;L+=`<g class="bulb" style="animation-delay:${((i*7+r*3)%10)/3}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+6}" stroke="var(--line)"/><circle cx="${x}" cy="${y+12}" r="7" fill="#f3d27f" opacity=".25"/><circle cx="${x}" cy="${y+12}" r="4.4" fill="url(#gg)"/></g>`}});
 $('lights').innerHTML=L;
 
-/* ---- countdown to Mehndi, 26 Dec 2026 (Pakistan time) ---- */
-const T=Date.UTC(2026,11,25,19,0,0);
+/* ---- countdown to Walima, 28 Dec 2026 (Pakistan time) ---- */
+const T=Date.UTC(2026,11,27,19,0,0);
 const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{let ms=T-Date.now();if(ms<=0){$('cdnote').textContent='The celebrations have begun. Alhamdulillah!';ms=0}const s=Math.floor(ms/1e3);$('d').textContent=pad(Math.floor(s/86400));$('h').textContent=pad(Math.floor(s%86400/3600));$('m').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60)};
 tick();setInterval(tick,1000);
@@ -340,7 +349,10 @@ if(!R)loop();
 
 /* ---- open the gate ---- */
 let opened=false;
-const open=()=>{if(opened)return;opened=true;$('gate').classList.add('open');const r=$('tap').getBoundingClientRect();if(!R)for(let i=0;i<120;i++)add(r.left+r.width/2,r.top+r.height/2,true);
+const aud=$('aud');aud.volume=.55;
+const play=()=>aud.play().then(()=>$('mu').classList.remove('off')).catch(()=>$('mu').classList.add('off'));
+$('mu').addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();$('mu').classList.add('off')}});
+const open=()=>{if(opened)return;opened=true;play();$('gate').classList.add('open');const r=$('tap').getBoundingClientRect();if(!R)for(let i=0;i<120;i++)add(r.left+r.width/2,r.top+r.height/2,true);
  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');watch();try{sessionStorage.setItem('ag-open','1')}catch(e){}},R?0:1700);
  setTimeout(()=>{$('gate').style.display='none'},R?0:2700)};
 $('tap').addEventListener('click',open);
@@ -353,13 +365,12 @@ ci.parentElement.addEventListener('pointermove',e=>{if(R)return;const b=ci.getBo
 ci.parentElement.addEventListener('pointerleave',()=>{ci.style.transform=''});
 
 /* ---- RSVP ---- */
-const text=()=>{const att=document.querySelector('input[name=att]:checked').value,ev=[...document.querySelectorAll('#which input:checked')].map(i=>i.value);const n=$('nm').value.trim()||'A guest';
- let t=`Assalam o Alaikum! RSVP for the wedding of Azeem & Ghazal\n\nName: ${n}\nReply: ${att}`;if(att.startsWith('Joy'))t+=`\nAttending: ${ev.join(', ')||'—'}\nGuests: ${$('gn').value||1}`;const m=$('msg').value.trim();if(m)t+=`\n\nMessage: ${m}`;return t};
-const upd=()=>{$('wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text());$('which').style.opacity=document.querySelector('input[name=att]:checked').value.startsWith('Joy')?1:.4};
+const text=()=>{const att=document.querySelector('input[name=att]:checked').value;const n=$('nm').value.trim()||'A guest';
+ let t=`Assalam o Alaikum! RSVP for the Walima of Azeem & Ghazal\n\nName: ${n}\nReply: ${att}`;if(att.startsWith('Joy'))t+=`\nWalima, Monday 28 December\nGuests: ${$('gn').value||1}`;const m=$('msg').value.trim();if(m)t+=`\n\nMessage: ${m}`;return t};
+const upd=()=>{$('wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text())};
 $('form').addEventListener('input',upd);$('form').addEventListener('change',upd);upd();
 $('form').addEventListener('submit',e=>e.preventDefault());
-$('wa').addEventListener('click',e=>{if(!$('nm').value.trim()){e.preventDefault();$('nm').focus();$('ok').textContent='Please add your name first.';return}$('ok').textContent='WhatsApp is opening with your reply. Just press send.'});
-$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('ok').textContent='Reply copied. Paste it into a message to the family.'}catch(e){$('ok').textContent='Copying is not allowed here; please use the WhatsApp button.'}});
+$('wa').addEventListener('click',e=>{if(!$('nm').value.trim()){e.preventDefault();$('nm').focus();$('ok').textContent='Please add your name first.';return}$('ok').textContent='Thank you! WhatsApp is opening with your reply, just press send.'});
 }
 </script>
 </body>
